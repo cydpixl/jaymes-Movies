@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int     @id @default(autoincrement())
+  username  String  @unique
+  avatar    String?
+  createdAt DateTime @default(now())
+  notes     Note[]
+}
+
+model Note {
+  id        Int @id @default(autoincrement())
+  movieId   String
+  authorId  Int
+  author    User @relation(fields: [authorId], references: [id])
+  text      String
+  createdAt DateTime @default(now())
+}
+
+model Friend {
+  id       Int    @id @default(autoincrement())
+  userId   Int
+  friendId Int
+  createdAt DateTime @default(now())
+}

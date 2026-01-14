@@ -1,0 +1,22 @@
+{
+  "name": "jaymes-movies",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "prisma:migrate": "prisma migrate dev"
+  },
+  "dependencies": {
+    "next": "14.0.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "framer-motion": "10.12.6",
+    "react-window": "1.8.7",
+    "lucide-react": "0.259.0",
+    "prisma": "5.10.1",
+    "@prisma/client": "5.10.1",
+    "better-sqlite3": "8.4.0"
+  }
+}
